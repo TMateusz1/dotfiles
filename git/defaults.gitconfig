@@ -1,11 +1,16 @@
 [branch]
     sort = -committerdate
 
+[commit]
+    verbose = true
+
 [diff]
     algorithm = histogram
+    mnemonicPrefix = true
 
 [fetch]
     prune = true
+    pruneTags = true
 
 [pull]
     rebase = true
@@ -16,6 +21,11 @@
 [rebase]
     autoSquash = true
     autoStash = true
+    updateRefs = true
 
 [rerere]
     enabled = true
+    autoUpdate = true
+
+[tag]
+    sort = version:refname
