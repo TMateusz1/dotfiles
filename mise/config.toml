@@ -74,16 +74,45 @@ go = "1.27.3"     # Go toolchain
 # Rust toolchain; the components back the nvim Rust tooling.
 rust = { version = "1.99.1", components = "rust-analyzer,rustfmt,clippy" }
 
+[tasks."global:nvim-setup"]
+hide = true
+description = "Restore locked Neovim plugins and Treesitter parsers"
+run = '''
+# Restore plugins exactly as locked, then install the configured parsers.
+test ! -f "$HOME/.config/nvim/init.lua" || nvim --headless "+Lazy! restore" \
+  "+lua require('nvim-treesitter').install(require('config.parsers')):wait(600000)" +qa
+'''
+
+[tasks."global:nvim-update"]
+hide = true
+description = "Update Neovim plugins and Treesitter parsers"
+run = '''
+test ! -f "$HOME/.config/nvim/init.lua" || nvim --headless "+Lazy! update" \
+  "+lua require('nvim-treesitter').update():wait(600000)" +qa
+'''
+
+[tasks."global:zsh-completions"]
+hide = true
+description = "Generate static Zsh completions for global CLIs"
+run = '''
+set -eu
+dir="$HOME/.local/share/zsh/site-functions"
+mkdir -p "$dir"
+if command -v kubectl >/dev/null 2>&1; then kubectl completion zsh >"$dir/_kubectl"; fi
+if command -v helm >/dev/null 2>&1; then helm completion zsh >"$dir/_helm"; fi
+if command -v gh >/dev/null 2>&1; then gh completion -s zsh >"$dir/_gh"; fi
+if command -v glab >/dev/null 2>&1; then glab completion -s zsh >"$dir/_glab"; fi
+if command -v uv >/dev/null 2>&1; then uv generate-shell-completion zsh >"$dir/_uv"; fi
+if command -v zellij >/dev/null 2>&1; then zellij setup --generate-completion zsh >"$dir/_zellij"; fi
+'''
+
 [tasks."global:setup"]
 description = "Install global tools using the committed lockfile"
 dir = "{{xdg_config_home}}/mise"
 run = [
   "mise install --locked",
-  '''
-# Restore plugins exactly as locked, then install the configured parsers.
-test ! -f "$HOME/.config/nvim/init.lua" || nvim --headless "+Lazy! restore" \
-  "+lua require('nvim-treesitter').install(require('config.parsers')):wait(600000)" +qa
-''',
+  "mise run global:zsh-completions",
+  "mise run global:nvim-setup",
 ]
 
 [tasks."global:update"]
@@ -92,6 +121,6 @@ dir = "{{xdg_config_home}}/mise"
 run = [
   "mise upgrade --global --bump --pin",
   "mise lock --global",
-  "nvim --headless '+Lazy! update' \"+lua require('nvim-treesitter').update():wait(600000)\" +qa",
+  "mise run global:nvim-update",
   "mise run global:setup",
 ]
