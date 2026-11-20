@@ -4,11 +4,6 @@
 # Base environment
 # ---------------------------------------------------------------------------
 
-# Several tools' configs in this dotfiles repo (fzf, ripgrep, and — on
-# macOS specifically — k9s and Go's own env file) only resolve to
-# ~/.config/<tool>/... when this is set; macOS doesn't export it by default.
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-
 path_append_if_dir() {
   [[ -d "$1" ]] && path+=("$1")
 }
@@ -100,6 +95,9 @@ if command -v fzf >/dev/null 2>&1; then
   if command -v bat >/dev/null 2>&1; then
     export FZF_CTRL_T_OPTS="--preview 'bat --color=always --line-range :200 {}'"
   fi
+  if command -v eza >/dev/null 2>&1; then
+    export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always --icons=always {}'"
+  fi
   # Clear the old exported opt-out, including when inherited by a new shell.
   unset FZF_CTRL_R_COMMAND
   source <(fzf --zsh)
@@ -124,7 +122,7 @@ if command -v eza >/dev/null 2>&1; then
   # warning. Unset it so the Catppuccin theme actually applies.
   unset LS_COLORS
   alias ls="eza"
-  alias ll="eza -al --icons=always --git -1"
+  alias ll="eza -l --icons=always --git"
   alias la="eza -al --icons=always --git"
   alias lt="eza --tree --level=2 --icons=always"
 fi
@@ -161,5 +159,8 @@ unfunction path_append_if_dir zsh_plugin_exists 2>/dev/null
 
 # This plugin must load after every other ZLE widget and hook.
 if [[ -r "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+  if [[ -r "$HOME/.local/share/catppuccin-zsh-syntax-highlighting/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh" ]]; then
+    source "$HOME/.local/share/catppuccin-zsh-syntax-highlighting/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh"
+  fi
   source "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi

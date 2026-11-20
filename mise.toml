@@ -89,9 +89,10 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/mise/miserc.toml" = "mise/miserc.toml"
 
 [bootstrap.repos]
-# oh-my-zsh has no tagged releases (it's designed to track master via its
-# own self-update); the three plugins below are pinned to real tags.
+# oh-my-zsh and catppuccin/zsh-syntax-highlighting have no tagged releases;
+# the three Zsh plugins below are pinned to real tags.
 "~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", ref = "master" }
 "~/.oh-my-zsh/custom/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "v0.7.1" }
 "~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git", ref = "0.8.0" }
 "~/.oh-my-zsh/custom/plugins/you-should-use" = { url = "https://github.com/MichaelAquilina/zsh-you-should-use.git", ref = "1.11.1" }
+"~/.local/share/catppuccin-zsh-syntax-highlighting" = { url = "https://github.com/catppuccin/zsh-syntax-highlighting.git", ref = "main" }
