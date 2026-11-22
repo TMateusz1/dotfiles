@@ -143,6 +143,7 @@ return {
         { "<leader>f", group = "find" },
         { "<leader>g", group = "git" },
         { "<leader>c", group = "code" },
+        { "<leader>cg", group = "go" },
         { "<leader>x", group = "diagnostics/quickfix" },
         { "<leader>b", group = "buffer" },
         { "<leader>u", group = "ui/toggles" },

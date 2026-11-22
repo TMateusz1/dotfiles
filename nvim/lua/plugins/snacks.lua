@@ -73,6 +73,7 @@ return {
       gitbrowse = { enabled = true },
       bufdelete = { enabled = true },
       rename = { enabled = true },
+      scratch = { enabled = true },
       zen = { enabled = true },
       toggle = { enabled = true },
       scroll = { enabled = false },
@@ -82,6 +83,7 @@ return {
     -- stylua: ignore
     keys = {
       { "<leader>/", function() Snacks.picker.grep() end, desc = "Grep" },
+      { "<leader>.", function() Snacks.scratch() end, desc = "Toggle scratch buffer" },
       -- find
       { "<leader>ff", function() Snacks.picker.files() end, desc = "Files" },
       { "<leader>fg", function() Snacks.picker.grep() end, desc = "Grep" },
@@ -99,6 +101,7 @@ return {
       { "<leader>fR", function() Snacks.picker.resume() end, desc = "Resume picker" },
       { "<leader>f/", function() Snacks.picker.lines() end, desc = "Buffer lines" },
       { "<leader>fN", function() Snacks.picker.notifications() end, desc = "Notifications" },
+      { "<leader>f.", function() Snacks.scratch.select() end, desc = "Scratch buffers" },
       -- git
       { "<leader>gc", function() Snacks.picker.git_branches() end, desc = "Git branches" },
       { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },

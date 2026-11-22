@@ -39,6 +39,9 @@ return {
     "olexsmir/gopher.nvim",
     ft = "go",
     dependencies = { "nvim-lua/plenary.nvim", "nvim-treesitter/nvim-treesitter" },
+    keys = {
+      { "<leader>cge", "<cmd>GoIfErr<cr>", ft = "go", desc = "Go if err" },
+    },
     -- Binaries (gomodifytags, gotests, impl, iferr) are managed by mise.
     opts = {},
   },

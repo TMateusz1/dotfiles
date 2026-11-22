@@ -21,6 +21,7 @@ Zed mirrors these bindings closely. Notable Zed-only gaps with no 1:1 native act
 | `<leader>wd` / `<leader>wo` | n       | Close window / close other windows                                      |
 | `<leader>w=`                | n       | Equalize window sizes                                                   |
 | `<leader>fn`                | n       | New empty buffer                                                        |
+| `<leader>.`                 | n       | Toggle scratch buffer (`Snacks.scratch`, per cwd/branch/ft)             |
 | `<leader>l`                 | n       | Open Lazy plugin manager                                                |
 | `<leader>?`                 | n       | Show buffer-local keymaps (`which-key`)                                 |
 | `q`                         | n       | Close utility windows (`help`, `qf`, `grug-far`, `nvim-undotree`, etc.) |
@@ -62,6 +63,7 @@ Inside pickers: `Ctrl+x` opens horizontal split, `Ctrl+v` opens vertical split.
 | `<leader>fc`                | n    | Neovim config files                        |
 | `<leader>fR`                | n    | Resume last picker                         |
 | `<leader>fN`                | n    | Notification history                       |
+| `<leader>f.`                | n    | Select scratch buffer                      |
 
 ### LSP, Code & Diagnostics
 
@@ -79,6 +81,7 @@ Inside pickers: `Ctrl+x` opens horizontal split, `Ctrl+v` opens vertical split.
 | `<leader>cc`                | n    | Run codelens                                  |
 | `<leader>cd`                | n    | Line diagnostics float                        |
 | `<leader>cs`                | n    | Select YAML/Helm schema (`schema-companion`)  |
+| `<leader>cge`               | n    | Insert `if err != nil` (`gopher.nvim`, Go)    |
 | `<leader>cl`                | n    | LSP health (`:checkhealth vim.lsp`)           |
 | `<leader>o`                 | n    | Toggle Aerial symbol outline                  |
 | `<leader>xx` / `<leader>xX` | n    | Trouble workspace / buffer diagnostics        |
