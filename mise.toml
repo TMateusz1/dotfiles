@@ -44,7 +44,7 @@ description = "Symlink this repo's configs into place"
 run = "mise bootstrap dotfiles apply"
 
 [tasks."bootstrap:plugins"]
-description = "Provision oh-my-zsh and pinned Zsh plugins"
+description = "Provision pinned Zsh plugins"
 run = "mise bootstrap repos apply"
 
 [tasks."bootstrap:zsh-plugins"]
@@ -89,10 +89,10 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/mise/miserc.toml" = "mise/miserc.toml"
 
 [bootstrap.repos]
-# oh-my-zsh and catppuccin/zsh-syntax-highlighting have no tagged releases;
-# the three Zsh plugins below are pinned to real tags.
-"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", ref = "master" }
-"~/.oh-my-zsh/custom/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "v0.7.1" }
-"~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git", ref = "0.8.0" }
-"~/.oh-my-zsh/custom/plugins/you-should-use" = { url = "https://github.com/MichaelAquilina/zsh-you-should-use.git", ref = "1.11.1" }
+# catppuccin/zsh-syntax-highlighting has no tagged releases; the plugins below
+# are pinned to real tags under ~/.local/share/zsh/plugins.
+"~/.local/share/zsh/plugins/fzf-tab" = { url = "https://github.com/Aloxaf/fzf-tab.git", ref = "v1.3.0" }
+"~/.local/share/zsh/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "v0.7.1" }
+"~/.local/share/zsh/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git", ref = "0.8.0" }
+"~/.local/share/zsh/plugins/you-should-use" = { url = "https://github.com/MichaelAquilina/zsh-you-should-use.git", ref = "1.11.1" }
 "~/.local/share/catppuccin-zsh-syntax-highlighting" = { url = "https://github.com/catppuccin/zsh-syntax-highlighting.git", ref = "main" }

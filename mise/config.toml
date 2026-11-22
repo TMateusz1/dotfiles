@@ -28,6 +28,8 @@ task.run_auto_install = false
 "aqua:kubernetes/kubernetes/kubectl" = "1.37.2" # Kubernetes CLI
 "aqua:helm/helm" = "4.3.1"                      # Kubernetes package manager
 "aqua:kubernetes-sigs/kind" = "0.33.0"          # Local Kubernetes clusters
+"aqua:ahmetb/kubectx" = "0.11.0"                # Kubernetes context switcher
+"aqua:ahmetb/kubectx/kubens" = "0.11.0"         # Kubernetes namespace switcher
 
 # Shared CLI tools
 "aqua:sharkdp/bat" = "0.26.1"                            # Syntax-highlighted cat
@@ -39,6 +41,7 @@ task.run_auto_install = false
 "gitlab:gitlab-org/cli" = "1.128.0"                      # GitLab CLI
 "aqua:BurntSushi/ripgrep" = "15.2.0"                     # Recursive text search
 "aqua:starship/starship" = "1.27.0"                      # Shell prompt
+"aqua:tealdeer-rs/tealdeer" = "1.9.1"                    # Fast tldr cheatsheets
 "aqua:mikefarah/yq" = "4.54.1"                           # YAML processor
 "aqua:ajeetdsouza/zoxide" = "0.10.0"                     # Directory jumper
 
