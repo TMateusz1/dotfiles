@@ -179,11 +179,18 @@ if command -v rg >/dev/null 2>&1; then
 fi
 
 if command -v zellij >/dev/null 2>&1; then
-  unalias za 2>/dev/null
+  unalias za zs 2>/dev/null
+  function zs() {
+    if [[ -n "${ZELLIJ:-}" ]]; then
+      zellij action launch-or-focus-plugin zellij:session-manager --floating --move-to-focused-tab
+    else
+      zellij -l welcome
+    fi
+  }
   function za() {
     if [[ -n "${ZELLIJ:-}" ]]; then
       if [[ $# -eq 0 ]]; then
-        zellij action launch-or-focus-plugin zellij:session-manager --floating --move-to-focused-tab
+        zs
       else
         zellij action switch-session "$@"
       fi
@@ -191,7 +198,6 @@ if command -v zellij >/dev/null 2>&1; then
       zellij attach --create "$@"
     fi
   }
-  alias zs="zellij -l welcome"
 fi
 
 # ---------------------------------------------------------------------------

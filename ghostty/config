@@ -1,0 +1,50 @@
+theme = Catppuccin Mocha
+
+font-family = GeistMono Nerd Font Mono
+font-size = 16
+adjust-cell-height = 5%
+
+# Keep terminal text contrast consistent across shell output and TUI apps.
+background-opacity = 1.0
+
+window-padding-x = 6
+window-padding-y = 3
+window-padding-balance = true
+macos-titlebar-style = transparent
+
+cursor-style = block
+cursor-style-blink = true
+
+confirm-close-surface = false
+# Left Option sends Alt shortcuts; right Option keeps native character input.
+macos-option-as-alt = left
+# Seamless remote paste requires unattended OSC 52 clipboard reads (pairs with
+# zellij dangerously_enable_paste_buffer_read and nvim clipboard.lua).
+clipboard-read = allow
+clipboard-write = allow
+
+# Push xterm-ghostty terminfo over SSH when the remote host lacks it.
+shell-integration-features = cursor,sudo,title,ssh-terminfo
+
+# Pass these through to Zellij instead of switching Ghostty tabs/splits.
+keybind = ctrl+shift+left=unbind
+keybind = ctrl+shift+right=unbind
+keybind = ctrl+shift+[=unbind
+keybind = ctrl+shift+]=unbind
+
+# Prevent Hyper-D from degrading into Ctrl-D/EOT in terminal apps.
+keybind = ctrl+shift+alt+cmd+d=ignore
+
+keybind = cmd+1=goto_tab:1
+keybind = cmd+2=goto_tab:2
+keybind = cmd+3=goto_tab:3
+keybind = cmd+4=goto_tab:4
+keybind = cmd+5=goto_tab:5
+
+keybind = f5=new_split:down
+keybind = f6=new_split:right
+
+keybind = shift+enter=text:\x1b[13;2u
+keybind = alt+enter=text:\x1b[13;3u
+keybind = ctrl+enter=text:\x1b[13;5u
+keybind = ctrl+shift+enter=text:\x1b[13;6u

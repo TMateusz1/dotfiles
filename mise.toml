@@ -74,6 +74,7 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/lazygit" = "lazygit"
 "~/.config/k9s" = "k9s"
 "~/.config/kitty" = "kitty"
+"~/.config/ghostty" = "ghostty"
 # Zed uses a directory link so settings, keymaps and tasks share one location.
 # Shared defaults live in global_settings.json; settings.json stays local/ignored.
 "~/.config/zed" = "zed"
