@@ -35,7 +35,7 @@ Instructions for coding agents working in this public dotfiles repository.
 ## Config conventions
 
 - Use Catppuccin, defaulting to Mocha, and prefer official theme ports.
-- Preserve Zed's Catppuccin Mocha/Latte, Material Icon Theme, JetBrains keymap and
+- Preserve Zed's Catppuccin Mocha/Latte, Material Icon Theme, and Neovim-parity
   Vim editing/navigation. Prefer native features; add extensions for concrete needs.
 - Zed manages editor language tooling; mise owns runtimes, compilers and repository
   checks. Keep related keymaps, snippets and tasks consistent.

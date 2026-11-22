@@ -1,8 +1,10 @@
 # Keybindings
 
-Quick reference for Neovim (`<leader>` and `<localleader>` are both `Space`) and Zellij (locked by default; `Ctrl+g` unlocks).
+Quick reference for Neovim (`<leader>` and `<localleader>` are both `Space`), Zed (mirrors Neovim's Vim/leader bindings), and Zellij (locked by default; `Ctrl+g` unlocks).
 
-## Neovim
+## Neovim (& Zed)
+
+Zed mirrors these bindings closely. Notable Zed-only gaps with no 1:1 native action: `<leader>E` (Oil), `r`/`R` (remote Flash; `s` uses `vim::PushSneak`, `S` selects larger syntax node), `gS` (split/join), `]c`/`[c`/`]a`/`[a`/`]t`/`[t`/`]i`/`[i` motions, `<leader>wo` (close inactive panes), `<leader>cs` (schema picker), `<leader>cc` (codelens), `<leader>xq`/`xl`/`xt` (quickfix/loclist/TODOs), `<leader>fR`/`fN`/`ft` (picker resume/notifications/TODOs), `<leader>tS`/`[T`/`]T` (neotest stop/failed jump), and runtime toggles `<leader>uf`/`uF`/`ut`/`us`/`uc`/`up`/`uu`.
 
 ### General & Windows
 

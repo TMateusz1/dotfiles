@@ -2,14 +2,56 @@
   "cli_default_open_behavior": "existing_window",
   "disable_ai": true,
   "vim_mode": true,
-  "base_keymap": "JetBrains",
   "autosave": "off",
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 8,
+  "horizontal_scroll_margin": 8,
+  "hard_tabs": false,
+  "tab_size": 2,
+  "soft_wrap": "none",
+  "use_smartcase_search": true,
+  "show_whitespaces": "trailing",
+  "linked_editing_range": true,
   "vim": {
-    "toggle_relative_line_numbers": true
+    "toggle_relative_line_numbers": true,
+    "use_smartcase_find": true,
+    "highlight_on_yank_duration": 150,
+    "use_system_clipboard": "always"
   },
   "which_key": {
     "enabled": true,
-    "delay_ms": 450
+    "delay_ms": 300
+  },
+  "indent_guides": {
+    "enabled": true,
+    "line_width": 1,
+    "active_line_width": 1,
+    "coloring": "fixed"
+  },
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": false,
+      "delay_ms": 500
+    }
+  },
+  "inlay_hints": {
+    "enabled": false
+  },
+  "jsx_tag_auto_close": {
+    "enabled": true
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+    "show_diagnostics": "all"
   },
   "when_closing_with_no_tabs": "keep_window_open",
   "close_panel_on_toggle": true,
@@ -22,6 +64,7 @@
   "ui_font_size": 16,
   "buffer_font_family": "GeistMono Nerd Font Mono",
   "buffer_font_size": 15,
+  "file_scan_inclusions": [".*", ".github/**"],
   "project_panel": {
     "dock": "left",
     "default_width": 300,
@@ -29,6 +72,8 @@
     "folder_indicator": "both",
     "bold_folder_labels": true,
     "indent_size": 16,
+    "hide_hidden": true,
+    "hide_gitignore": true,
     "indent_guides": {
       "show": "always"
     }
@@ -45,7 +90,29 @@
     "material-icon-theme": true,
     "marksman": true,
     "toml": true,
-    "tombi": true
+    "biome": true,
+    "golangci-lint": true,
+    "helm": true,
+    "dockerfile": true,
+    "docker-compose": true,
+    "lua": true,
+    "basher": true,
+    "rumdl": true,
+    "kdl": true,
+    "sql": true,
+    "xml": true,
+    "make": true,
+    "git-firefly": true
+  },
+  "file_types": {
+    "Docker Compose": [
+      "compose.yml",
+      "compose.yaml",
+      "docker-compose.yml",
+      "docker-compose.yaml",
+      "docker-compose.*.yml",
+      "docker-compose.*.yaml"
+    ]
   },
   "languages": {
     "Rust": {
@@ -54,61 +121,156 @@
       "format_on_save": "on"
     },
     "Go": {
-      "language_servers": ["gopls"],
-      "formatter": "language_server",
+      "language_servers": ["gopls", "golangci-lint"],
+      "formatter": {
+        "language_server": {
+          "name": "gopls"
+        }
+      },
       "format_on_save": "on",
       "code_actions_on_format": {
         "source.organizeImports": true
       }
     },
     "JavaScript": {
-      "language_servers": ["vtsls"],
-      "formatter": "prettier",
+      "language_servers": ["vtsls", "eslint", "biome"],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
       "format_on_save": "on",
       "code_actions_on_format": {
-        "source.organizeImports": true
+        "source.organizeImports.biome": true
       }
     },
     "TypeScript": {
-      "language_servers": ["vtsls"],
-      "formatter": "prettier",
+      "language_servers": ["vtsls", "eslint", "biome"],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
       "format_on_save": "on",
       "code_actions_on_format": {
-        "source.organizeImports": true
+        "source.organizeImports.biome": true
       }
     },
     "TSX": {
-      "language_servers": ["vtsls"],
-      "formatter": "prettier",
+      "language_servers": ["vtsls", "eslint", "biome"],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
       "format_on_save": "on",
       "code_actions_on_format": {
-        "source.organizeImports": true
+        "source.organizeImports.biome": true
       }
     },
+    "CSS": {
+      "language_servers": ["biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
+      "format_on_save": "on"
+    },
+    "GraphQL": {
+      "language_servers": ["biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
+      "format_on_save": "on"
+    },
     "JSON": {
-      "language_servers": ["json-language-server"],
-      "formatter": "prettier",
+      "language_servers": ["json-language-server", "biome"],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
       "format_on_save": "on"
     },
     "JSONC": {
-      "language_servers": ["json-language-server"],
-      "formatter": "prettier",
+      "language_servers": ["json-language-server", "biome"],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
       "format_on_save": "on"
     },
     "YAML": {
       "language_servers": ["yaml-language-server"],
-      "formatter": "prettier",
+      "formatter": {
+        "external": {
+          "command": "yamlfmt",
+          "arguments": ["-in"]
+        }
+      },
+      "format_on_save": "on"
+    },
+    "Helm": {
+      "language_servers": ["helm_ls"],
+      "format_on_save": "off"
+    },
+    "Python": {
+      "language_servers": ["ty", "ruff"],
+      "formatter": {
+        "language_server": {
+          "name": "ruff"
+        }
+      },
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true,
+        "source.fixAll.ruff": true
+      }
+    },
+    "Lua": {
+      "language_servers": ["lua-language-server"],
+      "formatter": {
+        "external": {
+          "command": "stylua",
+          "arguments": ["--stdin-filepath", "{buffer_path}", "-"]
+        }
+      },
+      "format_on_save": "on"
+    },
+    "Shell Script": {
+      "language_servers": ["bash-language-server"],
+      "formatter": {
+        "external": {
+          "command": "shfmt",
+          "arguments": ["-i", "2", "-ci", "-filename", "{buffer_path}"]
+        }
+      },
       "format_on_save": "on"
     },
     "TOML": {
-      "language_servers": ["tombi"],
+      "language_servers": ["taplo"],
       "formatter": "language_server",
       "format_on_save": "on"
     },
     "Markdown": {
-      "language_servers": ["marksman"],
-      "formatter": "prettier",
-      "format_on_save": "on"
+      "language_servers": ["marksman", "rumdl"],
+      "formatter": {
+        "language_server": {
+          "name": "rumdl"
+        }
+      },
+      "format_on_save": "on",
+      "soft_wrap": "editor_width"
+    },
+    "Git Commit": {
+      "soft_wrap": "editor_width"
+    },
+    "Plain Text": {
+      "soft_wrap": "editor_width"
     }
   },
   "lsp": {
@@ -128,14 +290,38 @@
     "gopls": {
       "initialization_options": {
         "gofumpt": true,
+        "usePlaceholders": false,
+        "completeUnimported": true,
         "staticcheck": true,
-        "usePlaceholders": true,
-        "completeFunctionCalls": true
+        "semanticTokens": true,
+        "directoryFilters": ["-.git", "-node_modules", "-.vscode", "-.idea"],
+        "analyses": {
+          "unusedparams": true,
+          "unusedwrite": true,
+          "nilness": true,
+          "shadow": true
+        },
+        "codelenses": {
+          "generate": true,
+          "test": true,
+          "tidy": true,
+          "upgrade_dependency": true,
+          "vendor": true
+        },
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
       }
     },
     "rust-analyzer": {
       "initialization_options": {
         "cargo": {
+          "allFeatures": true,
           "allTargets": true,
           "buildScripts": {
             "enable": true
@@ -150,10 +336,116 @@
           "command": "clippy"
         }
       }
+    },
+    "vtsls": {
+      "settings": {
+        "complete_function_calls": true,
+        "vtsls": {
+          "enableMoveToFileCodeAction": true,
+          "autoUseWorkspaceTsdk": true,
+          "experimental": {
+            "completion": {
+              "enableServerSideFuzzyMatch": true
+            }
+          }
+        },
+        "typescript": {
+          "updateImportsOnFileMove": { "enabled": "always" },
+          "suggest": { "completeFunctionCalls": true },
+          "inlayHints": {
+            "parameterNames": { "enabled": "literals" },
+            "parameterTypes": { "enabled": true },
+            "variableTypes": { "enabled": false },
+            "propertyDeclarationTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true },
+            "enumMemberValues": { "enabled": true }
+          }
+        },
+        "javascript": {
+          "updateImportsOnFileMove": { "enabled": "always" },
+          "suggest": { "completeFunctionCalls": true },
+          "inlayHints": {
+            "parameterNames": { "enabled": "literals" },
+            "parameterTypes": { "enabled": true },
+            "variableTypes": { "enabled": false },
+            "propertyDeclarationTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true },
+            "enumMemberValues": { "enabled": true }
+          }
+        }
+      }
+    },
+    "yaml-language-server": {
+      "settings": {
+        "redhat": {
+          "telemetry": {
+            "enabled": false
+          }
+        },
+        "yaml": {
+          "keyOrdering": false,
+          "format": {
+            "enable": true
+          },
+          "validate": true,
+          "hover": true,
+          "completion": true,
+          "schemaStore": {
+            "enable": true
+          }
+        }
+      }
+    },
+    "helm_ls": {
+      "settings": {
+        "helm-ls": {
+          "yamlls": {
+            "enabled": true,
+            "path": "yaml-language-server",
+            "config": {
+              "schemas": {
+                "kubernetes": "templates/**"
+              },
+              "completion": true,
+              "hover": true
+            }
+          }
+        }
+      }
+    },
+    "ruff": {
+      "initialization_options": {
+        "settings": {
+          "logLevel": "error"
+        }
+      }
+    },
+    "lua-language-server": {
+      "settings": {
+        "Lua": {
+          "workspace": {
+            "checkThirdParty": false
+          },
+          "completion": {
+            "callSnippet": "Replace"
+          },
+          "hint": {
+            "enable": true,
+            "setType": false,
+            "arrayIndex": "Disable"
+          },
+          "doc": {
+            "privateName": ["^_"]
+          },
+          "format": {
+            "enable": false
+          }
+        }
+      }
     }
   },
   "theme": {
-    "mode": "dark",
+    "mode": "system",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha"
   },
@@ -165,7 +457,13 @@
       "elevated_surface.background": "#181825",
       "ghost_element.selected": "#89b4fa26",
       "panel.indent_guide": "#45475a",
-      "panel.indent_guide_active": "#89b4fa"
+      "panel.indent_guide_active": "#89b4fa",
+      "editor.indent_guide": "#45475a",
+      "editor.indent_guide_active": "#b4befe"
+    },
+    "Catppuccin Latte": {
+      "editor.indent_guide": "#ccd0da",
+      "editor.indent_guide_active": "#7287fd"
     }
   }
 }

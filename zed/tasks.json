@@ -2,19 +2,53 @@
 // Native runnable tags connect the same definitions to gutter and nearest-task runs.
 [
   {
+    "label": "Lazygit",
+    "command": "lazygit",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "reveal_target": "center",
+    "hide": "on_success"
+  },
+  {
+    "label": "Lazygit log",
+    "command": "lazygit",
+    "args": ["log"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "reveal_target": "center",
+    "hide": "on_success"
+  },
+  {
+    "label": "Lazygit file history",
+    "command": "lazygit",
+    "args": ["-f", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "reveal_target": "center",
+    "hide": "on_success"
+  },
+  {
     "label": "Test Go: $ZED_SYMBOL ($ZED_CUSTOM_GO_PACKAGE)",
-    "command": "go",
-    "args": ["test", "-v", "-run", "\\^$ZED_SYMBOL\\$"],
+    "command": "gotestsum",
+    "args": ["--", "-v", "-race", "-count=1", "-run", "\\^$ZED_SYMBOL\\$"],
     "cwd": "$ZED_DIRNAME",
     "tags": ["go-test", "go-example"],
     "save": "all"
   },
   {
     "label": "Test Go subtest: $ZED_SYMBOL/$ZED_CUSTOM_GO_SUBTEST_NAME ($ZED_CUSTOM_GO_PACKAGE)",
-    "command": "go",
+    "command": "gotestsum",
     "args": [
-      "test",
+      "--",
       "-v",
+      "-race",
+      "-count=1",
       "-run",
       "\\^$ZED_SYMBOL\\$/\\^$ZED_CUSTOM_GO_SUBTEST_NAME\\$"
     ],
@@ -24,10 +58,12 @@
   },
   {
     "label": "Test Go case: $ZED_SYMBOL/$ZED_CUSTOM_GO_TABLE_TEST_CASE_NAME ($ZED_CUSTOM_GO_PACKAGE)",
-    "command": "go",
+    "command": "gotestsum",
     "args": [
-      "test",
+      "--",
       "-v",
+      "-race",
+      "-count=1",
       "-run",
       "\\^$ZED_SYMBOL\\$/\\^$ZED_CUSTOM_GO_TABLE_TEST_CASE_NAME\\$"
     ],
@@ -40,10 +76,12 @@
   },
   {
     "label": "Test Go suite: $ZED_CUSTOM_GO_SUITE_NAME/$ZED_SYMBOL ($ZED_CUSTOM_GO_PACKAGE)",
-    "command": "go",
+    "command": "gotestsum",
     "args": [
-      "test",
+      "--",
       "-v",
+      "-race",
+      "-count=1",
       "-run",
       "\\^Test$ZED_CUSTOM_GO_SUITE_NAME\\$/\\^$ZED_SYMBOL\\$"
     ],
@@ -53,17 +91,46 @@
   },
   {
     "label": "Test Go package: $ZED_CUSTOM_GO_PACKAGE",
-    "command": "go",
-    "args": ["test", "-v"],
+    "command": "gotestsum",
+    "args": ["--", "-v", "-race", "-count=1"],
     "cwd": "$ZED_DIRNAME",
     "tags": ["go-package-test"],
     "save": "all"
   },
   {
+    "label": "Test Go file",
+    "command": "gotestsum",
+    "args": ["--", "-v", "-race", "-count=1", "."],
+    "cwd": "$ZED_DIRNAME",
+    "save": "all"
+  },
+  {
     "label": "Test Go module",
-    "command": "go",
-    "args": ["test", "./..."],
+    "command": "gotestsum",
+    "args": ["--", "-race", "-count=1", "./..."],
     "cwd": "$ZED_CUSTOM_GO_MODULE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "Test Vitest: nearest ($ZED_SYMBOL)",
+    "command": "npx",
+    "args": ["vitest", "run", "$ZED_RELATIVE_FILE", "-t", "$ZED_SYMBOL"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["js-test", "ts-test", "tsx-test"],
+    "save": "all"
+  },
+  {
+    "label": "Test Vitest: file",
+    "command": "npx",
+    "args": ["vitest", "run", "$ZED_RELATIVE_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "Test Vitest: all",
+    "command": "npx",
+    "args": ["vitest", "run"],
+    "cwd": "$ZED_WORKTREE_ROOT",
     "save": "all"
   },
   {
