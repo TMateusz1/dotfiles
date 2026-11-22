@@ -36,6 +36,14 @@ return {
   },
 
   {
+    "olexsmir/gopher.nvim",
+    ft = "go",
+    dependencies = { "nvim-lua/plenary.nvim", "nvim-treesitter/nvim-treesitter" },
+    -- Binaries (gomodifytags, gotests, impl, iferr) are managed by mise.
+    opts = {},
+  },
+
+  {
     -- Data only: provides lsp/*.lua defaults; overrides live in after/lsp/.
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },

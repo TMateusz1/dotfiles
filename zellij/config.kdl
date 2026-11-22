@@ -6,6 +6,8 @@ theme "catppuccin-mocha-blue"
 scrollback_editor "nvim"
 show_startup_tips false
 show_release_notes false
+// Allow OSC 52 clipboard reads (pairs with kitty.conf read-clipboard and nvim clipboard.lua).
+dangerously_enable_paste_buffer_read true
 
 keybinds clear-defaults=true {
     locked {

@@ -1,16 +1,13 @@
 -- Deferred so the provider lookup doesn't slow startup.
 vim.schedule(function()
   if vim.fn.has("mac") == 0 then
-    -- VM over SSH/Zellij: copy via OSC52; paste from nvim's own register
-    -- (Cmd+V covers the macOS clipboard). An OSC52 read would wait for a timeout.
+    -- VM over SSH/Zellij: copy and paste via OSC 52. Requires Kitty
+    -- (`read-clipboard`) and Zellij (`dangerously_enable_paste_buffer_read`).
     local osc52 = require("vim.ui.clipboard.osc52")
-    local function paste()
-      return { vim.fn.getreg("", 1, true), vim.fn.getregtype("") }
-    end
     vim.g.clipboard = {
-      name = "OSC 52 (copy only)",
+      name = "OSC 52",
       copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
-      paste = { ["+"] = paste, ["*"] = paste },
+      paste = { ["+"] = osc52.paste("+"), ["*"] = osc52.paste("*") },
     }
   end
   vim.opt.clipboard = "unnamedplus"

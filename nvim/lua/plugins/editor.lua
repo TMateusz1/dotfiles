@@ -131,7 +131,13 @@ return {
     },
   },
 
-  { "nvim-mini/mini.splitjoin", keys = { { "gS", desc = "Split/join" } }, opts = {} },
+  {
+    "Wansmer/treesj",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    cmd = { "TSJToggle", "TSJSplit", "TSJJoin" },
+    keys = { { "gS", "<cmd>TSJToggle<cr>", desc = "Split/join" } },
+    opts = { use_default_keymaps = false, max_join_length = 120 },
+  },
 
   {
     "folke/flash.nvim",

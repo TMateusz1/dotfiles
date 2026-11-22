@@ -94,7 +94,7 @@ Inside pickers: `Ctrl+x` opens horizontal split, `Ctrl+v` opens vertical split.
 | `r` / `R`                   | o / o, x        | Remote Flash / Treesitter search                       |
 | `gsa` / `gsd` / `gsr`       | n, x / n / n    | Add / delete / replace surrounding (`mini.surround`)   |
 | `gsf` / `gsF` / `gsh`       | n               | Find right / find left / highlight surrounding         |
-| `gS`                        | n               | Split / join arguments or blocks (`mini.splitjoin`)    |
+| `gS`                        | n               | Split / join arguments or blocks (`treesj`)            |
 | `]f` / `[f` (`]F` / `[F`)   | n, x, o         | Next / prev function start (end)                       |
 | `]c` / `[c` (`]C` / `[C`)   | n, x, o         | Next / prev class start (end)                          |
 | `]a` / `[a`                 | n, x, o         | Next / prev parameter                                  |
@@ -119,6 +119,7 @@ Inside pickers: `Ctrl+x` opens horizontal split, `Ctrl+v` opens vertical split.
 
 | Key                         | Mode | Action                                                 |
 | --------------------------- | ---- | ------------------------------------------------------ |
+| `<leader>gc`                | n    | Switch git branch (`Snacks.picker`, local & remote)    |
 | `<leader>gg`                | n    | Lazygit                                                |
 | `<leader>gl` / `<leader>gf` | n    | Lazygit log / current file history                     |
 | `<leader>gd` / `<leader>gD` | n    | Diffview open / close                                  |

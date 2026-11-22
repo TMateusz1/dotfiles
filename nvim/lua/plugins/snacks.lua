@@ -66,6 +66,7 @@ return {
         sources = {
           files = { hidden = true },
           grep = { hidden = true },
+          git_branches = { all = true },
         },
       },
       lazygit = { configure = false }, -- keep the repo's Catppuccin lazygit theme
@@ -99,6 +100,7 @@ return {
       { "<leader>f/", function() Snacks.picker.lines() end, desc = "Buffer lines" },
       { "<leader>fN", function() Snacks.picker.notifications() end, desc = "Notifications" },
       -- git
+      { "<leader>gc", function() Snacks.picker.git_branches() end, desc = "Git branches" },
       { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
       { "<leader>gl", function() Snacks.lazygit.log() end, desc = "Lazygit log" },
       { "<leader>gf", function() Snacks.lazygit.log_file() end, desc = "Lazygit file history" },
