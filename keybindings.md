@@ -14,6 +14,7 @@ Zed mirrors these bindings closely. Notable Zed-only gaps with no 1:1 native act
 | `Ctrl+s`                    | n, i, x | Save file                                                               |
 | `Ctrl+w`                    | n       | Delete buffer (`Snacks.bufdelete`)                                      |
 | `Ctrl+Arrows`               | n, i, t | Move focus across splits and Zellij panes (`smart-splits`)              |
+| `Ctrl+h/j/k/l`              | n       | Move focus across splits and Zellij panes (arrow-less fallback)         |
 | `Alt+Arrows`                | n, i, t | Resize split / Zellij pane                                              |
 | `<leader>Ctrl+Arrows`       | n       | Swap buffer with neighbor split                                         |
 | `<leader>wv` / `<leader>wx` | n       | Vertical / horizontal split                                             |

@@ -18,6 +18,16 @@
     }
   },
   {
+    // Arrow-less fallback for moving focus across splits and docks (normal mode & non-terminal panels).
+    "context": "(Editor && mode == full && vim_mode == normal && !menu) || (Pane && !Editor && !Terminal && !menu) || EmptyPane || (Dock && !Editor && !Terminal && !menu)",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
     // Resize splits with Alt+Arrows.
     "context": "Pane || (Editor && mode == full && !menu) || EmptyPane || Terminal",
     "bindings": {

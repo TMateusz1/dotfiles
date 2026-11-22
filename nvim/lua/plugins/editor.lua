@@ -277,15 +277,23 @@ return {
       local ss = require("smart-splits")
       ss.setup(opts)
       local modes = { "n", "i", "t" }
+      local hjkl = { left = "h", down = "j", up = "k", right = "l" }
       for key, dir in pairs({ Left = "left", Down = "down", Up = "up", Right = "right" }) do
         local lhs = "<C-" .. key .. ">"
-        vim.keymap.set(modes, lhs, function()
-          -- Keep <C-Arrow> intact inside floating windows (pickers, inputs, terminals).
+        local function move(fallback)
+          -- Keep navigation keys intact inside floating windows (pickers, inputs, terminals).
           if vim.api.nvim_win_get_config(0).relative ~= "" then
-            vim.api.nvim_feedkeys(vim.keycode(lhs), "n", false)
+            vim.api.nvim_feedkeys(vim.keycode(fallback), "n", false)
             return
           end
           ss["move_cursor_" .. dir]()
+        end
+        vim.keymap.set(modes, lhs, function()
+          move(lhs)
+        end, { desc = "Move to " .. dir })
+        local hjkl_lhs = "<C-" .. hjkl[dir] .. ">"
+        vim.keymap.set("n", hjkl_lhs, function()
+          move(hjkl_lhs)
         end, { desc = "Move to " .. dir })
         vim.keymap.set(modes, "<A-" .. key .. ">", function()
           if vim.api.nvim_win_get_config(0).relative ~= "" then
@@ -296,7 +304,7 @@ return {
         end, { desc = "Resize " .. dir })
         vim.keymap.set("n", "<leader><C-" .. key .. ">", function()
           -- Never swap a buffer into or out of the explorer sidebar.
-          local target = vim.fn.win_getid(vim.fn.winnr(({ left = "h", down = "j", up = "k", right = "l" })[dir]))
+          local target = vim.fn.win_getid(vim.fn.winnr(hjkl[dir]))
           if
             vim.api.nvim_win_get_config(0).relative ~= ""
             or vim.bo[vim.api.nvim_win_get_buf(target)].filetype == "neo-tree"
