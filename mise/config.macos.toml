@@ -15,11 +15,43 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew:docker-compose" = "latest"
 "brew-cask:kitty" = "latest"
 "brew-cask:ghostty" = "latest"
+"brew-cask:visual-studio-code" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:font-geist-mono-nerd-font" = "latest"
 
+[tasks."global:vscode-setup"]
+hide = true
+description = "Sync declarative VS Code extensions on macOS"
+run = '''
+set -eu
+settings="$HOME/Library/Application Support/Code/User/settings.json"
+if ! command -v code >/dev/null 2>&1 || [ ! -L "$settings" ]; then
+  exit 0
+fi
+ext_file="$(dirname "$(realpath "$settings")")/extensions.txt"
+test -f "$ext_file" || exit 0
+installed="$(code --list-extensions | tr '[:upper:]' '[:lower:]')"
+while IFS= read -r line || [ -n "$line" ]; do
+  ext="$(printf '%s' "$line" | sed 's/#.*//; s/^[[:space:]]*//; s/[[:space:]]*$//')"
+  [ -n "$ext" ] || continue
+  lower="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
+  if ! printf '%s\n' "$installed" | grep -qx "$lower"; then
+    code --install-extension "$ext"
+  fi
+done <"$ext_file"
+'''
+
+[tasks."global:vscode-update"]
+hide = true
+description = "Update installed VS Code extensions"
+run = '''
+if command -v code >/dev/null 2>&1; then
+  code --update-extensions
+fi
+'''
+
 [tasks."global:setup"]
-description = "Install global tools, macOS packages and Docker CLI plugin links"
+description = "Install global tools, macOS packages, Docker CLI plugin links and VS Code extensions"
 dir = "{{xdg_config_home}}/mise"
 run = [
   "mise install --locked",
@@ -36,15 +68,17 @@ done
 ''',
   "mise run global:zsh-completions",
   "mise run global:nvim-setup",
+  "mise run global:vscode-setup",
 ]
 
 [tasks."global:update"]
-description = "Upgrade global tools and macOS packages, then refresh plugin links"
+description = "Upgrade global tools and macOS packages, then refresh plugin links and extensions"
 dir = "{{xdg_config_home}}/mise"
 run = [
   "mise upgrade --global --bump --pin",
   "mise lock --global",
   "mise bootstrap packages upgrade",
   "mise run global:nvim-update",
+  "mise run global:vscode-update",
   "mise run global:setup",
 ]

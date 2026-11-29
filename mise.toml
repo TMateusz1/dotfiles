@@ -86,6 +86,31 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/mise/mise.macos.lock" = "mise/mise.macos.lock"
 "~/.config/mise/miserc.toml" = "mise/miserc.toml"
 
+# VS Code writes machine state under User/; link only owned files on macOS.
+[dotfiles."vscode-settings"]
+source = "vscode/settings.json"
+variants = [
+  { os = "macos", target = "~/Library/Application Support/Code/User/settings.json" },
+]
+
+[dotfiles."vscode-keybindings"]
+source = "vscode/keybindings.json"
+variants = [
+  { os = "macos", target = "~/Library/Application Support/Code/User/keybindings.json" },
+]
+
+[dotfiles."vscode-init"]
+source = "vscode/init.lua"
+variants = [
+  { os = "macos", target = "~/Library/Application Support/Code/User/init.lua" },
+]
+
+[dotfiles."vscode-snippets-go"]
+source = "vscode/snippets/go.json"
+variants = [
+  { os = "macos", target = "~/Library/Application Support/Code/User/snippets/go.json" },
+]
+
 [bootstrap.repos]
 # catppuccin/zsh-syntax-highlighting has no tagged releases; the plugins below
 # are pinned to real tags under ~/.local/share/zsh/plugins.

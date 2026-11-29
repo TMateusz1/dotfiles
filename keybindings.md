@@ -1,8 +1,10 @@
 # Keybindings
 
-Quick reference for Neovim (`<leader>` and `<localleader>` are both `Space`) and Zellij (locked by default; `Ctrl+g` unlocks).
+Quick reference for Neovim (`<leader>` and `<localleader>` are both `Space`), VS Code (1:1 Neovim parity via `vscode/init.lua` + `vscode/keybindings.json`; native macOS `Cmd+*` shortcuts also work), and Zellij (locked by default; `Ctrl+g` unlocks).
 
-## Neovim
+## Neovim (& VS Code)
+
+VS Code mirrors these bindings 1:1 via `vscode/init.lua` (real `flash.nvim`, `mini.ai`, `mini.surround`, `mini.bracketed`, `treesj`, `nvim-treesitter-textobjects`, and all `<leader>` bindings) plus `vscode/keybindings.json` (`Ctrl+s`/`Ctrl+w`, split navigation/resize, completion, and non-editor `<Space>` chords). Notable VS Code differences and gaps: `<leader>Ctrl+Arrows` split swaps live on `<leader>wH/J/K/L`, `<leader>E` (Oil) is Neovim-only, Lazygit (`<leader>gg`/`gl`/`gf`) and `<leader>gm`/`gM`/`gB` are run in the external terminal, `<leader>cs` uses inline `# yaml-language-server: $schema=...` comments, `<leader>cge` uses the `iferr` snippet (`vscode/snippets/go.json`) or GoLand quick fixes, and `<leader>fR`, `<leader>xq`/`xl`/`xt`, `]i`/`[i`, `]t`/`[t`, and runtime toggles `<leader>uf`/`uF`/`us`/`uc`/`up`/`uu` have no single-key equivalent.
 
 ### General & Windows
 

@@ -1,0 +1,364 @@
+// Neovim 1:1 parity keybindings for VS Code.
+// In-editor `<Space>` leader and `g*` / `[*` / `]*` bindings live in vscode/init.lua so VS Code
+// never captures `space`, `g`, `[`, or `]` as chord prefixes inside text editors.
+// Non-editor `<Space>` chords below are scoped strictly to `!editorTextFocus` (empty panes & panels).
+[
+  // Save & close buffer (matching Neovim Ctrl+s / Ctrl+w; Cmd+S / Cmd+W remain active)
+  {
+    "key": "ctrl+s",
+    "command": "workbench.action.files.save",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+w",
+    "command": "workbench.action.closeActiveEditor",
+    "when": "editorTextFocus && neovim.mode == 'normal'"
+  },
+
+  // Buffer cycling & LSP hover in normal mode
+  {
+    "key": "shift+h",
+    "command": "workbench.action.previousEditor",
+    "when": "editorTextFocus && neovim.mode == 'normal'"
+  },
+  {
+    "key": "shift+l",
+    "command": "workbench.action.nextEditor",
+    "when": "editorTextFocus && neovim.mode == 'normal'"
+  },
+  {
+    "key": "shift+k",
+    "command": "editor.action.showHover",
+    "when": "editorTextFocus && neovim.mode == 'normal'"
+  },
+
+  // Focus navigation across splits, sidebars, panels and integrated terminals
+  {
+    "key": "ctrl+left",
+    "command": "workbench.action.navigateLeft",
+    "when": "!inQuickOpen && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+down",
+    "command": "workbench.action.navigateDown",
+    "when": "!inQuickOpen && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+up",
+    "command": "workbench.action.navigateUp",
+    "when": "!inQuickOpen && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+right",
+    "command": "workbench.action.navigateRight",
+    "when": "!inQuickOpen && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+h",
+    "command": "workbench.action.navigateLeft",
+    "when": "(editorTextFocus && neovim.mode == 'normal') || (!editorTextFocus && !terminalFocus && !inputFocus && !inQuickOpen)"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.navigateDown",
+    "when": "(editorTextFocus && neovim.mode == 'normal') || (!editorTextFocus && !terminalFocus && !inputFocus && !inQuickOpen)"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "workbench.action.navigateUp",
+    "when": "(editorTextFocus && neovim.mode == 'normal') || (!editorTextFocus && !terminalFocus && !inputFocus && !inQuickOpen)"
+  },
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.navigateRight",
+    "when": "(editorTextFocus && neovim.mode == 'normal') || (!editorTextFocus && !terminalFocus && !inputFocus && !inQuickOpen)"
+  },
+
+  // Resize splits & views with Alt+Arrows
+  {
+    "key": "alt+left",
+    "command": "workbench.action.decreaseViewWidth",
+    "when": "!inQuickOpen"
+  },
+  {
+    "key": "alt+right",
+    "command": "workbench.action.increaseViewWidth",
+    "when": "!inQuickOpen"
+  },
+  {
+    "key": "alt+up",
+    "command": "workbench.action.decreaseViewHeight",
+    "when": "!inQuickOpen"
+  },
+  {
+    "key": "alt+down",
+    "command": "workbench.action.increaseViewHeight",
+    "when": "!inQuickOpen"
+  },
+
+  // True toggles & close keys inside Explorer, Outline, panels and readonly diff views
+  {
+    "key": "space e",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "filesExplorerFocus && !inputFocus"
+  },
+  {
+    "key": "space o",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "focusedView == 'outline' && sideBarFocus && !inputFocus"
+  },
+  {
+    "key": "space o",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "focusedView == 'outline' && auxiliaryBarFocus && !inputFocus"
+  },
+  {
+    "key": "ctrl+v",
+    "command": "explorer.openToSide",
+    "when": "filesExplorerFocus && !inputFocus"
+  },
+  {
+    "key": "ctrl+x",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.splitEditorDown",
+        "filesExplorer.openFilePreserveFocus",
+        "workbench.action.focusActiveEditorGroup"
+      ]
+    },
+    "when": "filesExplorerFocus && !inputFocus"
+  },
+  {
+    "key": "escape",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "(filesExplorerFocus || focusedView == 'outline') && !inputFocus"
+  },
+  {
+    "key": "q",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "sideBarFocus && !inputFocus"
+  },
+  {
+    "key": "q",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "auxiliaryBarFocus && !inputFocus"
+  },
+  {
+    "key": "q",
+    "command": "workbench.action.closePanel",
+    "when": "panelFocus && !inputFocus && !terminalFocus"
+  },
+  {
+    "key": "q",
+    "command": "workbench.action.closeActiveEditor",
+    "when": "editorTextFocus && isInDiffEditor && editorReadonly"
+  },
+
+  // Empty-window & non-editor `<Space>` leader bindings (when vscode-neovim is not focused)
+  {
+    "key": "space e",
+    "command": "workbench.view.explorer",
+    "when": "!editorTextFocus && !filesExplorerFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space o",
+    "command": "outline.focus",
+    "when": "!editorTextFocus && focusedView != 'outline' && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f f",
+    "command": "workbench.action.quickOpen",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space /",
+    "command": "workbench.action.findInFiles",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f g",
+    "command": "workbench.action.findInFiles",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f b",
+    "command": "workbench.action.showAllEditors",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space space",
+    "command": "workbench.action.showAllEditors",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f r",
+    "command": "workbench.action.openRecent",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f shift+g",
+    "command": "workbench.view.scm",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f s",
+    "command": "workbench.action.showAllSymbols",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f h",
+    "command": "workbench.action.showCommands",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space f n",
+    "command": "workbench.action.files.newUntitledFile",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space .",
+    "command": "workbench.action.files.newUntitledFile",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space x x",
+    "command": "workbench.actions.view.problems",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space t s",
+    "command": "workbench.view.testing.focus",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space shift+s shift+s",
+    "command": "workbench.action.openRecent",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+  {
+    "key": "space l",
+    "command": "workbench.view.extensions",
+    "when": "!editorTextFocus && !inputFocus && !terminalFocus && !inQuickOpen"
+  },
+
+  // Quick Open / picker navigation & split open (Snacks.picker parity)
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+down",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+up",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+v",
+    "command": "workbench.action.alternativeAcceptSelectedQuickOpenItem",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+x",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.splitEditorDown",
+        "workbench.action.acceptSelectedQuickOpenItem"
+      ]
+    },
+    "when": "inQuickOpen"
+  },
+
+  // Completion menu & snippet tabstops (blink.cmp parity)
+  {
+    "key": "ctrl+space",
+    "command": "editor.action.triggerSuggest",
+    "when": "editorTextFocus && !suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+space",
+    "command": "toggleSuggestionDetails",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "enter",
+    "command": "acceptSelectedSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+e",
+    "command": "hideSuggestWidget",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "selectNextSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "selectPrevSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "selectNextSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "selectPrevSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+d",
+    "command": "scrollNextPageSuggestionDetails",
+    "when": "suggestWidgetVisible && suggestWidgetDetailsVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+u",
+    "command": "scrollPrevPageSuggestionDetails",
+    "when": "suggestWidgetVisible && suggestWidgetDetailsVisible && textInputFocus"
+  },
+  {
+    "key": "tab",
+    "command": "selectNextSuggestion",
+    "when": "suggestWidgetVisible && suggestWidgetMultipleSuggestions && !inSnippetMode && textInputFocus"
+  },
+  {
+    "key": "shift+tab",
+    "command": "selectPrevSuggestion",
+    "when": "suggestWidgetVisible && suggestWidgetMultipleSuggestions && !inSnippetMode && textInputFocus"
+  },
+  {
+    "key": "tab",
+    "command": "jumpToNextSnippetPlaceholder",
+    "when": "editorTextFocus && hasNextTabstop && inSnippetMode"
+  },
+  {
+    "key": "shift+tab",
+    "command": "jumpToPrevSnippetPlaceholder",
+    "when": "editorTextFocus && hasPrevTabstop && inSnippetMode"
+  }
+]

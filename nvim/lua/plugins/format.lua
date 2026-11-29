@@ -12,8 +12,8 @@ local function project(own, own_configs, fallback)
   end
 end
 
--- biome-check also applies lint fixes, so only where the project opted into Biome.
-local web = project({ "biome-check" }, { "biome.json", "biome.jsonc" }, { "biome" })
+-- Only format web files when the project configures Biome or Prettier (matches VS Code requireConfig).
+local web = project({ "biome-check" }, { "biome.json", "biome.jsonc" }, {})
 local yamlfmt_configs = { ".yamlfmt", ".yamlfmt.yml", ".yamlfmt.yaml", "yamlfmt.yml", "yamlfmt.yaml" }
 -- Without a project .yamlfmt or Prettier config, fall back to yamlls (Prettier) so single blank lines stay.
 local yaml = project({ "yamlfmt" }, yamlfmt_configs, {})
