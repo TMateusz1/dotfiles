@@ -22,13 +22,3 @@ mise.*.local.toml
 # Zellij owns local backups/state; share only the theme configuration.
 /zellij/*
 !/zellij/config.kdl
-
-# Zed writes into its symlinked config directory. Track only shareable config;
-# settings.json (including SSH connections), databases and generated state stay local.
-/zed/*
-!/zed/global_settings.json
-!/zed/keymap.json
-!/zed/tasks.json
-!/zed/snippets/
-/zed/snippets/*
-!/zed/snippets/go.json

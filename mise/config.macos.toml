@@ -15,7 +15,6 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew:docker-compose" = "latest"
 "brew-cask:kitty" = "latest"
 "brew-cask:ghostty" = "latest"
-"brew-cask:zed" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:font-geist-mono-nerd-font" = "latest"
 

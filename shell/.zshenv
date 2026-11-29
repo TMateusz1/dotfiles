@@ -1,4 +1,4 @@
-# Every Zsh reads this, including non-interactive SSH commands used by Zed.
+# Every Zsh reads this, including non-interactive SSH commands.
 # Keep it quiet and cheap; interactive setup belongs in .zshrc.
 
 # Several tools' configs in this dotfiles repo (fzf, ripgrep, and — on

@@ -28,17 +28,10 @@ Instructions for coding agents working in this public dotfiles repository.
   name. Add every managed config to root `[dotfiles]`, using the tool's real path.
 - Prefer whole-directory symlinks for read-only config. For tools that write into
   their config directory, link individual owned files and ignore generated state.
-- Zed is an explicit exception: preserve its whole-directory link. Shared defaults
-  belong in `zed/global_settings.json`; `zed/settings.json` holds ignored local
-  overrides and SSH connections. Never copy these into shared defaults.
 
 ## Config conventions
 
 - Use Catppuccin, defaulting to Mocha, and prefer official theme ports.
-- Preserve Zed's Catppuccin Mocha/Latte, Material Icon Theme, and Neovim-parity
-  Vim editing/navigation. Prefer native features; add extensions for concrete needs.
-- Zed manages editor language tooling; mise owns runtimes, compilers and repository
-  checks. Keep related keymaps, snippets and tasks consistent.
 - Prefer readable native config and maintained, trusted upstream projects. Add
   dependencies only when required by the task.
 - Require mise `2026.11.1` or newer via `min_version`.

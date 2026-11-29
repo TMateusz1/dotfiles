@@ -31,6 +31,5 @@ Preview symlinks with `mise run bootstrap:dry-run`; inspect provisioning with
 `mise run bootstrap:status`. Install repo checks with `mise install --locked`,
 then run `mise exec -- hk run check --all`.
 
-Keep secrets and Zed SSH connections in ignored local files. Shared Zed defaults
-live in `zed/global_settings.json`; `zed/settings.json` stays machine-local.
+Keep secrets in ignored local files.
 See [AGENTS.md](AGENTS.md) for repository conventions.
