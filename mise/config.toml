@@ -4,6 +4,7 @@ min_version = "2026.11.1"
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-arm64", "linux-x64"]
 disable_backends = ["asdf", "vfox"]
+npm.package_manager = "npm"
 # Setup installs tools explicitly using the committed lockfile.
 task.run_auto_install = false
 
