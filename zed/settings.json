@@ -1,0 +1,194 @@
+{
+  // Keymap & AI
+  "base_keymap": "JetBrains",
+  "vim_mode": false,
+  "disable_ai": true,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+
+  // Theme, icons & fonts (matching Neovim / Ghostty / Kitty)
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "buffer_font_family": "GeistMono Nerd Font Mono",
+  "buffer_font_size": 16,
+  "terminal": {
+    "dock": "bottom",
+    "font_family": "GeistMono Nerd Font Mono",
+    "font_size": 14
+  },
+
+  // Panel docks
+  "project_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "right"
+  },
+  "outline_panel": {
+    "dock": "right"
+  },
+
+  // Minimal UI
+  "minimap": {
+    "show": "never"
+  },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false
+  },
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false
+  },
+  "scrollbar": {
+    "show": "auto"
+  },
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware"
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": false
+    }
+  },
+
+  // Editor behavior (standard line numbers, no Vim motions)
+  "relative_line_numbers": "disabled",
+  "vertical_scroll_margin": 8,
+  "soft_wrap": "none",
+  "tab_size": 2,
+  "show_whitespaces": "trailing",
+  "format_on_save": "on",
+  "autosave": "off",
+
+  // Declarative extensions (Go, YAML/Kubernetes, and Markdown/Mermaid preview are built-in)
+  "auto_install_extensions": {
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "docker-compose": true,
+    "dockerfile": true,
+    "golangci-lint": true,
+    "helm": true,
+    "mermaid": true
+  },
+
+  "languages": {
+    "Go": {
+      "language_servers": ["gopls", "golangci-lint"],
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
+    },
+    "Helm": {
+      "format_on_save": "off"
+    },
+    "Markdown": {
+      "soft_wrap": "editor_width"
+    }
+  },
+
+  // Helm templates
+  "file_types": {
+    "Helm": [
+      "**/templates/*.yaml",
+      "**/templates/*.yml",
+      "**/templates/*.tpl",
+      "**/templates/**/*.yaml",
+      "**/templates/**/*.yml",
+      "**/templates/**/*.tpl"
+    ]
+  },
+
+  // Go, Kubernetes & Helm LSP settings (backed by mise-installed binaries)
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "gofumpt": true,
+        "usePlaceholders": false,
+        "completeUnimported": true,
+        "staticcheck": true,
+        "semanticTokens": true,
+        "analyses": {
+          "unusedparams": true,
+          "unusedwrite": true,
+          "nilness": true,
+          "shadow": true
+        },
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
+      }
+    },
+    "golangci-lint": {
+      "initialization_options": {
+        "command": [
+          "golangci-lint",
+          "run",
+          "--output.json.path=stdout",
+          "--show-stats=false",
+          "--output.text.path="
+        ]
+      }
+    },
+    "helm": {
+      "settings": {
+        "yamlls": {
+          "enabled": true,
+          "path": "yaml-language-server",
+          "config": {
+            "schemas": {
+              "kubernetes": "templates/**"
+            },
+            "completion": true,
+            "hover": true
+          }
+        }
+      }
+    },
+    "yaml-language-server": {
+      "settings": {
+        "redhat": {
+          "telemetry": {
+            "enabled": false
+          }
+        },
+        "yaml": {
+          "keyOrdering": false,
+          "format": {
+            "enable": true
+          },
+          "validate": true,
+          "hover": true,
+          "completion": true,
+          "schemaStore": {
+            "enable": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -22,37 +22,23 @@ Instructions for coding agents working in this public dotfiles repository.
 - `mise/config.toml` and `mise/config.macos.toml` are the user's global configs,
   linked under `~/.config/mise/`. They own tool and macOS package installation.
   Expose `global:setup` for installation and `global:update` for upgrades. On
-  macOS include packages, Docker CLI plugin links and VS Code extensions. Keep
-  both separate from repo bootstrap.
+  macOS include packages and Docker CLI plugin links. Keep both separate from
+  repo bootstrap.
 - Name top-level config directories after the tool's lowercase config-directory
   name. Add every managed config to root `[dotfiles]`, using the tool's real path.
 - Prefer whole-directory symlinks for read-only config. For tools that write into
   their config directory, link individual owned files and ignore generated state.
-- VS Code (`vscode/`) links individual owned files into
-  `~/Library/Application Support/Code/User/` on macOS only (`variants` in root
-  `[dotfiles]`), keeping machine state local. Track extension IDs in
-  `vscode/extensions.txt` and mirror workspace/LSP extensions into
-  `remote.SSH.defaultExtensions`; keep SSH hosts in `~/.ssh/config`.
+- Zed (`zed/`) links `zed/settings.json` and `zed/keymap.json` into
+  `~/.config/zed/`, keeping machine state local, and declares extensions via
+  `auto_install_extensions`.
 
 ## Config conventions
 
 - Use Catppuccin, defaulting to Mocha, and prefer official theme ports.
-- Preserve VS Code's Catppuccin Mocha/Latte, Catppuccin Icons, and 1:1 Neovim
-  keybinding parity via `vscode-neovim` (`vscode/init.lua` owns in-editor modal
-  motions and `<Space>` leader bindings; `vscode/keybindings.json` owns
-  navigation, completion, and non-editor `<Space>` chords, without `whichkey`).
-  `vscode/init.lua` reuses plugins and Treesitter parsers from
-  `~/.local/share/nvim` without modifying `nvim/`. Prefer native features; add
-  extensions for concrete needs.
-- Keep keybindings strictly in sync across Neovim (`nvim/`) and VS Code
-  (`vscode/init.lua`, `vscode/keybindings.json`): every addition, change or
-  removal of a keybinding in one editor must be mirrored in the other and in
-  `keybindings.md` in the same change (or documented as a gap in `keybindings.md`
-  when no equivalent exists).
-- VS Code extensions (`JetBrains.goland-server` for Go, never `golang.go`) and
-  Neovim (`mise/config.toml`) manage editor language tooling; mise owns runtimes,
-  compilers and repository checks. Keep related snippets consistent across
-  Neovim and VS Code.
+- Preserve Zed's Catppuccin Mocha/Latte, Catppuccin Icons, JetBrains
+  `base_keymap` without `vim_mode`, minimal UI, and `disable_ai = true`.
+- Neovim and Zed share mise-managed language servers from `mise/config.toml`;
+  mise owns runtimes, compilers and repository checks.
 - Prefer readable native config and maintained, trusted upstream projects. Add
   dependencies only when required by the task.
 - Require mise `2026.11.1` or newer via `min_version`.

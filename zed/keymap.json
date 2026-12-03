@@ -1,0 +1,62 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-1": "project_panel::ToggleFocus",
+      "cmd-2": "git_panel::ToggleFocus",
+      "cmd-3": "terminal_panel::ToggleFocus",
+      // Zed opens project diagnostics as a pane tab rather than a dock panel;
+      // split it to the bottom and let cmd-4 close it again from Diagnostics.
+      "cmd-4": [
+        "action::Sequence",
+        ["diagnostics::Deploy", "pane::SplitAndMoveDown"]
+      ],
+      "cmd-5": "outline_panel::ToggleFocus"
+    }
+  },
+  {
+    // Override default macOS tab switching (pane::ActivateItem) in Pane context.
+    "context": "Pane",
+    "bindings": {
+      "cmd-1": "project_panel::ToggleFocus",
+      "cmd-2": "git_panel::ToggleFocus",
+      "cmd-3": "terminal_panel::ToggleFocus",
+      "cmd-4": [
+        "action::Sequence",
+        ["diagnostics::Deploy", "pane::SplitAndMoveDown"]
+      ],
+      "cmd-5": "outline_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "cmd-1": "workspace::ToggleLeftDock"
+    }
+  },
+  {
+    "context": "GitPanel",
+    "bindings": {
+      "cmd-2": "workspace::ToggleRightDock"
+    }
+  },
+  {
+    "context": "OutlinePanel",
+    "bindings": {
+      "cmd-5": "workspace::ToggleRightDock"
+    }
+  },
+  {
+    "context": "Diagnostics",
+    "bindings": {
+      "cmd-4": "pane::CloseActiveItem"
+    }
+  },
+  {
+    "context": "Editor && extension == md",
+    "bindings": {
+      "cmd-k v": "markdown::OpenPreviewToTheSide",
+      "cmd-k shift-v": "markdown::OpenPreview"
+    }
+  }
+]

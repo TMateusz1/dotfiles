@@ -6,7 +6,7 @@ import "package://github.com/jdx/hk/releases/download/v2.1.0/hk@2.1.0#/Builtins.
 // own built-in hygiene utilities below. Formats with no real linter —
 // bat's/fzf's/ripgrep's args files, k9s's YAML *schema*, kitty's
 // config — were hand-verified against the real binary when each was set up
-// rather than wired into a bespoke check. VS Code uses JSON with comments.
+// rather than wired into a bespoke check. Zed uses JSON with comments.
 local linters = new Mapping<String, Step> {
   // markdown
   ["rumdl"] = Builtins.rumdl
@@ -16,14 +16,14 @@ local linters = new Mapping<String, Step> {
   // yaml — format only. No mature, established, static-binary YAML linter
   // is configured here.
   ["yamlfmt"] = Builtins.yamlfmt
-  // lua (nvim and vscode-neovim configs); share nvim's stylua and selene configs
+  // lua (nvim config)
   ["stylua"] = (Builtins.stylua) {
-    glob = List("nvim/**/*.lua", "vscode/**/*.lua")
+    glob = List("nvim/**/*.lua")
     check = "stylua --check --config-path nvim/.stylua.toml {{files}}"
     fix = "stylua --config-path nvim/.stylua.toml {{files}}"
   }
   ["selene"] = (Builtins.selene) {
-    glob = List("nvim/**/*.lua", "vscode/**/*.lua")
+    glob = List("nvim/**/*.lua")
     check = "selene --config nvim/selene.toml {{files}}"
   }
   // repo hygiene — enforces the "never commit secrets" rule from AGENTS.md

@@ -47,32 +47,33 @@ task.run_auto_install = false
 "aqua:ajeetdsouza/zoxide" = "0.10.0"                     # Directory jumper
 
 # Neovim tooling (LSPs, formatters, linters)
-"aqua:tree-sitter/tree-sitter" = "0.27.2"                                        # Parser compiler for nvim-treesitter
-"go:golang.org/x/tools/gopls" = { version = "0.24.0", depends = ["go"] }         # Go LSP (no prebuilt binaries)
-"aqua:golangci/golangci-lint" = "2.15.0"                                         # Go linter
-"npm:@vtsls/language-server" = { version = "0.3.0", depends = ["node"] }         # TypeScript LSP
-"aqua:biomejs/biome" = "2.6.8"                                                   # JS/TS/JSON/CSS formatter + linter
-"npm:vscode-langservers-extracted" = { version = "4.10.0", depends = ["node"] }  # JSON + ESLint LSPs
-"npm:yaml-language-server" = { version = "2.0.0", depends = ["node"] }           # YAML LSP (also used by helm-ls)
-"aqua:mrjosh/helm-ls" = "0.5.4"                                                  # Helm LSP
-"aqua:LuaLS/lua-language-server" = "3.19.2"                                      # Lua LSP
-"aqua:JohnnyMorganz/StyLua" = "2.6.0"                                            # Lua formatter
-"npm:bash-language-server" = { version = "5.8.1", depends = ["node"] }           # Shell LSP (runs shellcheck itself)
-"aqua:koalaman/shellcheck" = "0.11.0"                                            # Shell linter (used by bashls)
-"aqua:mvdan/sh" = "3.14.1"                                                       # shfmt
-"github:docker/docker-language-server" = "0.20.2"                                # Dockerfile/Compose LSP
-"aqua:hadolint/hadolint" = "2.15.1"                                              # Dockerfile linter
-"aqua:astral-sh/ty" = "0.0.107"                                                  # Python type checker LSP
-"aqua:astral-sh/ruff" = "0.17.6"                                                 # Python linter + formatter (LSP)
-"aqua:tamasfe/taplo" = "0.10.0"                                                  # TOML LSP + formatter
-"aqua:rvben/rumdl" = "0.3.5"                                                     # Markdown LSP + linter
-"aqua:artempyanykh/marksman" = "2026-02-08"                                      # Markdown links/outline LSP
-"aqua:gotestyourself/gotestsum" = "1.13.0"                                       # Go test runner (neotest)
-"go:github.com/fatih/gomodifytags" = { version = "1.17.0", depends = ["go"] }    # Go struct tags (gopher.nvim)
-"go:github.com/cweill/gotests/gotests" = { version = "1.9.0", depends = ["go"] } # Go test generator (gopher.nvim)
-"go:github.com/josharian/impl" = { version = "1.5.0", depends = ["go"] }         # Go interface stubs (gopher.nvim)
-"go:github.com/koron/iferr" = { version = "1.0.0", depends = ["go"] }            # Go if err helper (gopher.nvim)
-"aqua:google/yamlfmt" = "0.21.0"                                                 # YAML formatter
+"aqua:tree-sitter/tree-sitter" = "0.27.2"                                         # Parser compiler for nvim-treesitter
+"go:golang.org/x/tools/gopls" = { version = "0.24.0", depends = ["go"] }          # Go LSP (no prebuilt binaries)
+"go:github.com/go-delve/delve/cmd/dlv" = { version = "1.27.2", depends = ["go"] } # Go debugger (Zed)
+"aqua:golangci/golangci-lint" = "2.15.0"                                          # Go linter
+"npm:@vtsls/language-server" = { version = "0.3.0", depends = ["node"] }          # TypeScript LSP
+"aqua:biomejs/biome" = "2.6.8"                                                    # JS/TS/JSON/CSS formatter + linter
+"npm:vscode-langservers-extracted" = { version = "4.10.0", depends = ["node"] }   # JSON + ESLint LSPs
+"npm:yaml-language-server" = { version = "2.0.0", depends = ["node"] }            # YAML LSP (also used by helm-ls)
+"aqua:mrjosh/helm-ls" = "0.5.4"                                                   # Helm LSP
+"aqua:LuaLS/lua-language-server" = "3.19.2"                                       # Lua LSP
+"aqua:JohnnyMorganz/StyLua" = "2.6.0"                                             # Lua formatter
+"npm:bash-language-server" = { version = "5.8.1", depends = ["node"] }            # Shell LSP (runs shellcheck itself)
+"aqua:koalaman/shellcheck" = "0.11.0"                                             # Shell linter (used by bashls)
+"aqua:mvdan/sh" = "3.14.1"                                                        # shfmt
+"github:docker/docker-language-server" = "0.20.2"                                 # Dockerfile/Compose LSP
+"aqua:hadolint/hadolint" = "2.15.1"                                               # Dockerfile linter
+"aqua:astral-sh/ty" = "0.0.107"                                                   # Python type checker LSP
+"aqua:astral-sh/ruff" = "0.17.6"                                                  # Python linter + formatter (LSP)
+"aqua:tamasfe/taplo" = "0.10.0"                                                   # TOML LSP + formatter
+"aqua:rvben/rumdl" = "0.3.5"                                                      # Markdown LSP + linter
+"aqua:artempyanykh/marksman" = "2026-02-08"                                       # Markdown links/outline LSP
+"aqua:gotestyourself/gotestsum" = "1.13.0"                                        # Go test runner (neotest)
+"go:github.com/fatih/gomodifytags" = { version = "1.17.0", depends = ["go"] }     # Go struct tags (gopher.nvim)
+"go:github.com/cweill/gotests/gotests" = { version = "1.9.0", depends = ["go"] }  # Go test generator (gopher.nvim)
+"go:github.com/josharian/impl" = { version = "1.5.0", depends = ["go"] }          # Go interface stubs (gopher.nvim)
+"go:github.com/koron/iferr" = { version = "1.0.0", depends = ["go"] }             # Go if err helper (gopher.nvim)
+"aqua:google/yamlfmt" = "0.21.0"                                                  # YAML formatter
 
 # Language runtimes and toolchains
 python = "3.15.2" # Python runtime

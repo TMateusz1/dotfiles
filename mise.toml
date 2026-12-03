@@ -78,6 +78,9 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/bottom" = "bottom"
 # Neovim writes only lazy-lock.json here, and that file is tracked.
 "~/.config/nvim" = "nvim"
+# Keep Zed's local state machine-local; own only settings.json and keymap.json.
+"~/.config/zed/settings.json" = "zed/settings.json"
+"~/.config/zed/keymap.json" = "zed/keymap.json"
 # Every global mise config layer and its matching lockfile must reach the
 # machine, along with the early setting that enables automatic platform layers.
 "~/.config/mise/config.toml" = "mise/config.toml"
@@ -85,31 +88,6 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/mise/config.macos.toml" = "mise/config.macos.toml"
 "~/.config/mise/mise.macos.lock" = "mise/mise.macos.lock"
 "~/.config/mise/miserc.toml" = "mise/miserc.toml"
-
-# VS Code writes machine state under User/; link only owned files on macOS.
-[dotfiles."vscode-settings"]
-source = "vscode/settings.json"
-variants = [
-  { os = "macos", target = "~/Library/Application Support/Code/User/settings.json" },
-]
-
-[dotfiles."vscode-keybindings"]
-source = "vscode/keybindings.json"
-variants = [
-  { os = "macos", target = "~/Library/Application Support/Code/User/keybindings.json" },
-]
-
-[dotfiles."vscode-init"]
-source = "vscode/init.lua"
-variants = [
-  { os = "macos", target = "~/Library/Application Support/Code/User/init.lua" },
-]
-
-[dotfiles."vscode-snippets-go"]
-source = "vscode/snippets/go.json"
-variants = [
-  { os = "macos", target = "~/Library/Application Support/Code/User/snippets/go.json" },
-]
 
 [bootstrap.repos]
 # catppuccin/zsh-syntax-highlighting has no tagged releases; the plugins below
