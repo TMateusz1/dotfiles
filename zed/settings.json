@@ -50,6 +50,10 @@
     "show": true,
     "show_nav_history_buttons": false
   },
+  "preview_tabs": {
+    "enabled": false
+  },
+  "when_closing_with_no_tabs": "keep_window_open",
   "scrollbar": {
     "show": "auto"
   },

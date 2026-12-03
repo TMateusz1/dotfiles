@@ -2,6 +2,8 @@
   {
     "context": "Workspace",
     "bindings": {
+      // Never close the Zed window with cmd-w; only close tabs in Pane.
+      "cmd-w": null,
       "cmd-1": "project_panel::ToggleFocus",
       "cmd-2": "git_panel::ToggleFocus",
       "cmd-3": "terminal_panel::ToggleFocus",
@@ -11,7 +13,8 @@
         "action::Sequence",
         ["diagnostics::Deploy", "pane::SplitAndMoveDown"]
       ],
-      "cmd-5": "outline_panel::ToggleFocus"
+      "cmd-5": "outline_panel::ToggleFocus",
+      "cmd-shift-g": "text_finder::Toggle"
     }
   },
   {
@@ -25,13 +28,20 @@
         "action::Sequence",
         ["diagnostics::Deploy", "pane::SplitAndMoveDown"]
       ],
-      "cmd-5": "outline_panel::ToggleFocus"
+      "cmd-5": "outline_panel::ToggleFocus",
+      "cmd-shift-g": "text_finder::Toggle"
     }
   },
   {
     "context": "ProjectPanel",
     "bindings": {
       "cmd-1": "workspace::ToggleLeftDock"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "enter": "project_panel::OpenPermanent"
     }
   },
   {
