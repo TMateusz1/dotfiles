@@ -222,7 +222,8 @@ keybinds clear-defaults=true {
         bind "Alt j" { MoveFocus "down"; }
         bind "Alt k" { MoveFocus "up"; }
         bind "Alt l" { MoveFocusOrTab "right"; }
-        bind "Alt f" { ToggleFloatingPanes; }
+        // Use Alt+Shift+f instead of Alt+f: macOS terminals send \ef (Alt+f) for Option+Right.
+        bind "Alt Shift f" { ToggleFloatingPanes; }
         bind "Alt m" { NewTab; }
         bind "Alt n" { NewPane; }
         bind "Alt p" { TogglePaneInGroup; }

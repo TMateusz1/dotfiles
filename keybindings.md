@@ -181,7 +181,7 @@ Zellij starts in **locked** mode so `Ctrl+<letter>` reaches Neovim and Zsh direc
 | `Alt+1` .. `Alt+9`                     | Go to tab 1..9                                          |
 | `Alt+i` / `Alt+o`                      | Move current tab left / right                           |
 | `Alt+m` / `Alt+n`                      | New tab / new pane                                      |
-| `Alt+f`                                | Toggle floating panes                                   |
+| `Alt+Shift+f`                          | Toggle floating panes                                   |
 | `Alt+g`                                | Open floating Lazygit                                   |
 | `Alt+[` / `Alt+]`                      | Previous / next swap layout                             |
 | `Alt++` (`Alt+=`) / `Alt+-`            | Increase / decrease pane size                           |
