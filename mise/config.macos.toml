@@ -36,6 +36,20 @@ for plugin in buildx compose; do
 done
 ''',
   "mise run global:zsh-completions",
+  '''
+# Install VS Code extensions listed in vscode/extensions.txt.
+ext_file="${XDG_CONFIG_HOME:-$HOME/.config}/vscode/extensions.txt"
+if command -v code >/dev/null 2>&1 && [ -r "$ext_file" ]; then
+  installed="$(code --list-extensions)"
+  while IFS= read -r ext || [ -n "$ext" ]; do
+    ext="${ext%%#*}"
+    ext="$(printf '%s' "$ext" | tr -d '[:space:]')"
+    if [ -n "$ext" ] && ! printf '%s\n' "$installed" | grep -qxF "$ext"; then
+      code --install-extension "$ext"
+    fi
+  done < "$ext_file"
+fi
+''',
 ]
 
 [tasks."global:update"]

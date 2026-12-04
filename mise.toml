@@ -77,6 +77,10 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/ghostty" = "ghostty"
 "~/.config/bottom" = "bottom"
 "~/.config/nvim" = "nvim"
+# VS Code writes local state into User/; own only settings.json and keybindings.json.
+"~/Library/Application Support/Code/User/settings.json" = "vscode/settings.json"
+"~/Library/Application Support/Code/User/keybindings.json" = "vscode/keybindings.json"
+"~/.config/vscode/extensions.txt" = "vscode/extensions.txt"
 # Every global mise config layer and its matching lockfile must reach the
 # machine, along with the early setting that enables automatic platform layers.
 "~/.config/mise/config.toml" = "mise/config.toml"

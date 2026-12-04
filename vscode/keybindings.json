@@ -1,0 +1,10 @@
+[
+  {
+    "key": "cmd+w",
+    "command": "-workbench.action.closeWindow"
+  },
+  {
+    "key": "enter",
+    "command": "-renameFile"
+  }
+]

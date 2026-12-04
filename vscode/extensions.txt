@@ -1,0 +1,9 @@
+# Catppuccin Mocha theme and icons
+catppuccin.catppuccin-vsc
+catppuccin.catppuccin-vsc-icons
+
+# GitLab MR review & workflow
+gitlab.gitlab-workflow
+
+# Utilities
+usernamehw.errorlens
