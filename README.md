@@ -30,4 +30,3 @@ Preview symlinks with `mise run bootstrap:dry-run`; inspect provisioning with
 then run `mise exec -- hk run check --all`.
 
 Keep secrets and SSH hosts (`~/.ssh/config`) in local untracked files.
-See [AGENTS.md](AGENTS.md) for repository conventions.
