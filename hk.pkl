@@ -6,7 +6,7 @@ import "package://github.com/jdx/hk/releases/download/v2.1.0/hk@2.1.0#/Builtins.
 // own built-in hygiene utilities below. Formats with no real linter —
 // bat's/fzf's/ripgrep's args files, k9s's YAML *schema*, kitty's
 // config — were hand-verified against the real binary when each was set up
-// rather than wired into a bespoke check. Zed uses JSON with comments.
+// rather than wired into a bespoke check.
 local linters = new Mapping<String, Step> {
   // markdown
   ["rumdl"] = Builtins.rumdl

@@ -49,7 +49,7 @@ task.run_auto_install = false
 # Neovim tooling (LSPs, formatters, linters)
 "aqua:tree-sitter/tree-sitter" = "0.27.2"                                         # Parser compiler for nvim-treesitter
 "go:golang.org/x/tools/gopls" = { version = "0.24.0", depends = ["go"] }          # Go LSP (no prebuilt binaries)
-"go:github.com/go-delve/delve/cmd/dlv" = { version = "1.27.2", depends = ["go"] } # Go debugger (Zed)
+"go:github.com/go-delve/delve/cmd/dlv" = { version = "1.27.2", depends = ["go"] } # Go debugger
 "aqua:golangci/golangci-lint" = "2.15.0"                                          # Go linter
 "npm:@vtsls/language-server" = { version = "0.3.0", depends = ["node"] }          # TypeScript LSP
 "aqua:biomejs/biome" = "2.6.8"                                                    # JS/TS/JSON/CSS formatter + linter
@@ -83,23 +83,6 @@ go = "1.27.4"     # Go toolchain
 # Rust toolchain; the components back the nvim Rust tooling.
 rust = { version = "1.100.0", components = "rust-analyzer,rustfmt,clippy" }
 
-[tasks."global:nvim-setup"]
-hide = true
-description = "Restore locked Neovim plugins and Treesitter parsers"
-run = '''
-# Restore plugins exactly as locked, then install the configured parsers.
-test ! -f "$HOME/.config/nvim/init.lua" || nvim --headless "+Lazy! restore" \
-  "+lua require('nvim-treesitter').install(require('config.parsers')):wait(600000)" +qa
-'''
-
-[tasks."global:nvim-update"]
-hide = true
-description = "Update Neovim plugins and Treesitter parsers"
-run = '''
-test ! -f "$HOME/.config/nvim/init.lua" || nvim --headless "+Lazy! update" \
-  "+lua require('nvim-treesitter').update():wait(600000)" +qa
-'''
-
 [tasks."global:zsh-completions"]
 hide = true
 description = "Generate static Zsh completions for global CLIs"
@@ -118,11 +101,7 @@ if command -v zellij >/dev/null 2>&1; then zellij setup --generate-completion zs
 [tasks."global:setup"]
 description = "Install global tools using the committed lockfile"
 dir = "{{xdg_config_home}}/mise"
-run = [
-  "mise install --locked",
-  "mise run global:zsh-completions",
-  "mise run global:nvim-setup",
-]
+run = ["mise install --locked", "mise run global:zsh-completions"]
 
 [tasks."global:update"]
 description = "Upgrade global tools and refresh config pins and lockfiles"
@@ -130,6 +109,5 @@ dir = "{{xdg_config_home}}/mise"
 run = [
   "mise upgrade --global --bump --pin",
   "mise lock --global",
-  "mise run global:nvim-update",
   "mise run global:setup",
 ]

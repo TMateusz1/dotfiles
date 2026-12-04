@@ -15,12 +15,7 @@ mise run global:setup
   Homebrew formulae (Colima, Docker, Buildx, Compose), apps and fonts, and links
   Docker CLI plugins. The native formula provider requires Apple Silicon. Lima
   is installed as Colima's dependency.
-- Neovim is part of both: bootstrap links its config, and setup (or the first
-  launch, which also fetches lazy.nvim) restores plugins from
-  `nvim/lazy-lock.json` and builds Treesitter parsers.
-- Zed (`zed/`) is installed on macOS via Homebrew cask, linked to
-  `~/.config/zed/settings.json`, configured with the JetBrains keymap (no Vim
-  mode) and AI disabled, and auto-installs its extensions on launch.
+- Neovim (`nvim/`) has a minimal plugin-free `init.lua`.
 - Zellij starts locked by default so every `Ctrl+<letter>` key reaches Neovim
   and Zsh directly. Use `Ctrl+g` to unlock Zellij modes; `Alt` and `Ctrl+Shift`
   shortcuts stay active everywhere, and `Ctrl+arrows` cross Neovim splits and

@@ -76,11 +76,7 @@ run = "mise run bootstrap:dotfiles ::: bootstrap:plugins ::: bootstrap:zsh-compl
 "~/.config/kitty" = "kitty"
 "~/.config/ghostty" = "ghostty"
 "~/.config/bottom" = "bottom"
-# Neovim writes only lazy-lock.json here, and that file is tracked.
 "~/.config/nvim" = "nvim"
-# Keep Zed's local state machine-local; own only settings.json and keymap.json.
-"~/.config/zed/settings.json" = "zed/settings.json"
-"~/.config/zed/keymap.json" = "zed/keymap.json"
 # Every global mise config layer and its matching lockfile must reach the
 # machine, along with the early setting that enables automatic platform layers.
 "~/.config/mise/config.toml" = "mise/config.toml"

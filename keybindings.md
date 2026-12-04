@@ -1,6 +1,6 @@
 # Keybindings
 
-Quick reference for Neovim (`<leader>` and `<localleader>` are both `Space`) and Zellij (locked by default; `Ctrl+g` unlocks). Zed uses its built-in JetBrains keymap (`base_keymap: "JetBrains"`) without Vim mode.
+Quick reference for Neovim (`<leader>` and `<localleader>` are both `Space`) and Zellij (locked by default; `Ctrl+g` unlocks).
 
 ## Neovim
 

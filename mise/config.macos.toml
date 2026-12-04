@@ -15,7 +15,6 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew:docker-compose" = "latest"
 "brew-cask:kitty" = "latest"
 "brew-cask:ghostty" = "latest"
-"brew-cask:zed" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:font-geist-mono-nerd-font" = "latest"
 
@@ -36,7 +35,6 @@ for plugin in buildx compose; do
 done
 ''',
   "mise run global:zsh-completions",
-  "mise run global:nvim-setup",
 ]
 
 [tasks."global:update"]
@@ -46,6 +44,5 @@ run = [
   "mise upgrade --global --bump --pin",
   "mise lock --global",
   "mise bootstrap packages upgrade",
-  "mise run global:nvim-update",
   "mise run global:setup",
 ]

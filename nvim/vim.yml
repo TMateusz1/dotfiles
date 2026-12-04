@@ -3,7 +3,3 @@ name: vim
 globals:
   vim:
     any: true
-  Snacks:
-    any: true
-  MiniIcons:
-    any: true
