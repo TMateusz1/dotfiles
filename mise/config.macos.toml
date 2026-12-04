@@ -15,6 +15,7 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew:docker-compose" = "latest"
 "brew-cask:kitty" = "latest"
 "brew-cask:ghostty" = "latest"
+"brew-cask:visual-studio-code" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:font-geist-mono-nerd-font" = "latest"
 
@@ -35,6 +36,17 @@ for plugin in buildx compose; do
 done
 ''',
   "mise run global:zsh-completions",
+  '''
+# Install Catppuccin Mocha theme extensions referenced by vscode/settings.json.
+if command -v code >/dev/null 2>&1; then
+  installed="$(code --list-extensions)"
+  for ext in catppuccin.catppuccin-vsc catppuccin.catppuccin-vsc-icons; do
+    if ! printf '%s\n' "$installed" | grep -qxF "$ext"; then
+      code --install-extension "$ext"
+    fi
+  done
+fi
+''',
 ]
 
 [tasks."global:update"]
