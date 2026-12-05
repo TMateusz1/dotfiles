@@ -7,3 +7,10 @@ gitlab.gitlab-workflow
 
 # Utilities
 usernamehw.errorlens
+
+# Languages & infra
+golang.go
+redhat.vscode-yaml
+tamasfe.even-better-toml
+docker.docker
+ms-kubernetes-tools.vscode-kubernetes-tools

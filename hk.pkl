@@ -4,7 +4,7 @@ import "package://github.com/jdx/hk/releases/download/v2.1.0/hk@2.1.0#/Builtins.
 // Only wire up a step here when a real, established tool exists for the
 // format (rumdl, taplo, yamlfmt, shellcheck, ...) or it's one of hk's
 // own built-in hygiene utilities below. Formats with no real linter —
-// bat's/fzf's/ripgrep's args files, k9s's YAML *schema*, kitty's
+// bat's/fzf's/ripgrep's args files, k9s's YAML *schema*, ghostty's
 // config — were hand-verified against the real binary when each was set up
 // rather than wired into a bespoke check.
 local linters = new Mapping<String, Step> {

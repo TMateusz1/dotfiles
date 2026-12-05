@@ -11,7 +11,7 @@ session_serialization true
 // Default 60s drops short-lived sessions before their layout is written.
 serialization_interval 5
 serialize_pane_viewport true
-// Allow OSC 52 clipboard reads (pairs with kitty.conf read-clipboard and nvim clipboard.lua).
+// Allow OSC 52 clipboard reads (pairs with ghostty/config clipboard-read).
 dangerously_enable_paste_buffer_read true
 
 keybinds clear-defaults=true {
@@ -172,7 +172,7 @@ keybinds clear-defaults=true {
         }
     }
     // Always-on shortcuts that don't collide with Neovim or Zsh.
-    // Left Option sends Alt (kitty.conf: macos_option_as_alt left).
+    // Left Option sends Alt (ghostty/config: macos-option-as-alt = left).
     shared {
         // Route Ctrl+arrows to Neovim (smart-splits) when focused, else move Zellij focus.
         bind "Ctrl left" {

@@ -58,5 +58,21 @@
   "gitlab.duoChat.enabled": false,
   "gitlab.duoCodeSuggestions.enabled": false,
   "gitlab.duoAgentPlatform.enabled": false,
-  "workbench.editor.tabActionCloseVisibility": false
+  "workbench.editor.tabActionCloseVisibility": false,
+  "redhat.telemetry.enabled": false,
+  "yaml.validate": true,
+  "yaml.format.enable": true,
+  "editor.snippetSuggestions": "bottom",
+  "editor.acceptSuggestionOnCommitCharacter": false,
+  "editor.inlineSuggest.enabled": false,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "editor.hover.delay": 200,
+  "go.useCodeSnippetsOnFunctionSuggest": true,
+  "go.diagnostic.vulncheck": "Imports",
+  "[go]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false
+  }
 }
