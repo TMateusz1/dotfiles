@@ -44,12 +44,12 @@
   {
     "key": "cmd+4",
     "command": "workbench.view.extension.gitlab-workflow",
-    "when": "gitlab:validState && !(sideBarFocus && activeViewlet == 'workbench.view.extension.gitlab-workflow')"
+    "when": "(gitlab:validState || ReposManagerStateContext != 'RepositoriesLoaded') && !(sideBarFocus && activeViewlet == 'workbench.view.extension.gitlab-workflow')"
   },
   {
     "key": "cmd+4",
     "command": "workbench.view.extension.github-pull-requests",
-    "when": "!gitlab:validState && !(sideBarFocus && activeViewlet == 'workbench.view.extension.github-pull-requests')"
+    "when": "ReposManagerStateContext == 'RepositoriesLoaded' && !gitlab:validState && !(sideBarFocus && activeViewlet == 'workbench.view.extension.github-pull-requests')"
   },
   {
     "key": "cmd+4",
@@ -74,5 +74,10 @@
   {
     "key": "cmd+g",
     "command": "workbench.action.quickTextSearch"
+  },
+  {
+    "key": "cmd+n",
+    "command": "explorer.newFile",
+    "when": "filesExplorerFocus && !inputFocus"
   }
 ]
