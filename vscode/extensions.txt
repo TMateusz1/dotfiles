@@ -2,8 +2,9 @@
 catppuccin.catppuccin-vsc
 catppuccin.catppuccin-vsc-icons
 
-# GitLab MR review & workflow
+# GitLab / GitHub MR & PR review
 gitlab.gitlab-workflow
+github.vscode-pull-request-github
 
 # Utilities
 usernamehw.errorlens

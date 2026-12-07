@@ -6,5 +6,69 @@
   {
     "key": "enter",
     "command": "-renameFile"
+  },
+  {
+    "key": "cmd+1",
+    "command": "workbench.view.explorer",
+    "when": "!(sideBarFocus && activeViewlet == 'workbench.view.explorer')"
+  },
+  {
+    "key": "cmd+1",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "sideBarFocus && activeViewlet == 'workbench.view.explorer'"
+  },
+  {
+    "key": "cmd+2",
+    "command": "workbench.action.terminal.focus",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "cmd+2",
+    "command": "workbench.action.terminal.toggleTerminal",
+    "when": "terminalFocus"
+  },
+  {
+    "key": "cmd+shift+2",
+    "command": "workbench.action.createTerminalEditor"
+  },
+  {
+    "key": "cmd+3",
+    "command": "workbench.view.scm",
+    "when": "!(sideBarFocus && activeViewlet == 'workbench.view.scm')"
+  },
+  {
+    "key": "cmd+3",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "sideBarFocus && activeViewlet == 'workbench.view.scm'"
+  },
+  {
+    "key": "cmd+4",
+    "command": "workbench.view.extension.gitlab-workflow",
+    "when": "gitlab:validState && !(sideBarFocus && activeViewlet == 'workbench.view.extension.gitlab-workflow')"
+  },
+  {
+    "key": "cmd+4",
+    "command": "workbench.view.extension.github-pull-requests",
+    "when": "!gitlab:validState && !(sideBarFocus && activeViewlet == 'workbench.view.extension.github-pull-requests')"
+  },
+  {
+    "key": "cmd+4",
+    "command": "workbench.action.toggleSidebarVisibility",
+    "when": "sideBarFocus && (activeViewlet == 'workbench.view.extension.gitlab-workflow' || activeViewlet == 'workbench.view.extension.github-pull-requests')"
+  },
+  {
+    "key": "cmd+5",
+    "command": "outline.focus",
+    "when": "focusedView != 'outline'"
+  },
+  {
+    "key": "cmd+5",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "auxiliaryBarFocus && focusedView == 'outline'"
+  },
+  {
+    "key": "escape",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "(sideBarFocus || auxiliaryBarFocus) && !inputFocus && !treeFindOpen"
   }
 ]
