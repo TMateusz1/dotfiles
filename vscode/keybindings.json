@@ -70,5 +70,9 @@
     "key": "escape",
     "command": "workbench.action.focusActiveEditorGroup",
     "when": "(sideBarFocus || auxiliaryBarFocus) && !inputFocus && !treeFindOpen"
+  },
+  {
+    "key": "cmd+g",
+    "command": "workbench.action.quickTextSearch"
   }
 ]
