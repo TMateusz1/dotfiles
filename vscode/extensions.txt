@@ -9,6 +9,7 @@ github.vscode-pull-request-github
 # Utilities
 usernamehw.errorlens
 ms-vscode-remote.remote-ssh
+asvetliakov.vscode-neovim
 
 # Languages & infra
 golang.go

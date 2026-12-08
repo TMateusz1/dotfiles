@@ -1,0 +1,11 @@
+local vscode = require("vscode")
+
+vim.keymap.set("n", "<leader>ff", function()
+  vscode.action("workbench.action.quickOpen")
+end)
+vim.keymap.set("n", "<leader>fg", function()
+  vscode.action("workbench.action.quickTextSearch")
+end)
+vim.keymap.set("n", "<leader>fs", function()
+  vscode.action("workbench.action.gotoSymbol")
+end)
