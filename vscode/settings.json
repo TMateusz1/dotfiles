@@ -71,6 +71,17 @@
   "editor.hover.delay": 200,
   "go.useCodeSnippetsOnFunctionSuggest": true,
   "go.diagnostic.vulncheck": "Imports",
+  "workbench.colorCustomizations": {
+    "[Catppuccin Mocha]": {
+      "editorGroup.border": "#45475a",
+      "tab.activeBackground": "#313244",
+      "tab.activeBorderTop": "#cba6f7",
+      "tab.activeForeground": "#cdd6f4",
+      "tab.unfocusedActiveBackground": "#1e1e2e",
+      "tab.unfocusedActiveBorderTop": "#1e1e2e",
+      "tab.unfocusedActiveForeground": "#6c7086"
+    }
+  },
   "[go]": {
     "editor.tabSize": 4,
     "editor.insertSpaces": false
