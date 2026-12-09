@@ -7,6 +7,7 @@
   "workbench.editor.enablePreview": false,
   "workbench.editor.tabCloseButton": "off",
   "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.focusRecentEditorAfterClose": false,
   "window.commandCenter": false,
   "window.closeWhenEmpty": false,
   "window.zoomLevel": 0.4,
